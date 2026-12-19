@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect, vi } from "vite-plus/test";
 
 // DNS that never answers -- the timeout used to cover only the TCP connect,
 // so a stuck lookup hung ping() indefinitely.

@@ -1,4 +1,4 @@
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach } from "vite-plus/test";
 import * as dgram from "node:dgram";
 import { ping } from "../../src/index.js";
 import { createMockBedrockServer, getServerPort } from "../utils.js";

@@ -29,12 +29,13 @@
     "url": "https://github.com/harmoniamc/mcping.git"
   },
   "scripts": {
-    "dev": "tsdown src/index.ts --watch",
-    "build": "tsdown src/index.ts src/cli.ts --format esm,cjs --dts",
-    "test:unit": "vitest run test/unit",
-    "test:e2e": "vitest run test/e2e",
-    "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "dev": "vp pack --watch",
+    "build": "vp pack",
+    "check": "vp check",
+    "test:unit": "vp test run test/unit",
+    "test:e2e": "vp test run test/e2e",
+    "format": "vp fmt .",
+    "format:check": "vp fmt --check ."
   },
   "keywords": [
     "minecraft",
@@ -50,9 +51,10 @@
     "@emnapi/core": "1.9.2",
     "@emnapi/runtime": "1.9.2",
     "@types/node": "^22.13.4",
-    "prettier": "^3.4.2",
-    "tsdown": "^0.21.7",
     "typescript": "^5.7.3",
-    "vitest": "^4.1.12"
+    "vite-plus": "1.11.1"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.4001"
   }
 }

@@ -1,10 +1,6 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
+import { describe, it, expect, vi } from "vite-plus/test";
 import { ping } from "../../src/index.js";
-import {
-  createMockJavaServer,
-  createMockBedrockServer,
-  getServerPort,
-} from "../utils.js";
+import { createMockJavaServer, getServerPort } from "../utils.js";
 
 describe("Caching integration tests", () => {
   it("should cache with lazy strategy", async () => {

@@ -35,7 +35,7 @@ export async function resolveTarget(
         const ip = await resolveIp(srvHost);
         return { host: srvHost, port: srvPort, protocol: "java", ip };
       }
-    } catch (e) {}
+    } catch {}
   }
 
   if (type === "bedrock" && parts.length === 1) {
@@ -47,7 +47,7 @@ export async function resolveTarget(
         const ip = await resolveIp(srvHost);
         return { host: srvHost, port: srvPort, protocol: "bedrock", ip };
       }
-    } catch (e) {}
+    } catch {}
   }
 
   const ip = await resolveIp(host);
@@ -58,7 +58,7 @@ async function resolveIp(host: string): Promise<string> {
   try {
     const addresses = await dns.lookup(host);
     return addresses.address;
-  } catch (e) {
+  } catch {
     // If lookup fails, return the host itself as a fallback
     return host;
   }
